@@ -1,0 +1,56 @@
+{
+  "name": "resilient-ws-client",
+  "version": "1.0.0",
+  "description": "A reconnecting WebSocket client: state machine, exponential backoff with jitter, and a send queue with acknowledgement-based redelivery. No dependencies.",
+  "keywords": [
+    "websocket",
+    "reconnect",
+    "backoff",
+    "jitter",
+    "queue",
+    "acknowledgement",
+    "resilience"
+  ],
+  "license": "MIT",
+  "author": "Domenic Moran",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DomenicMoran/resilient-ws-client.git"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm test",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prepack": "npm run clean && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.2",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://github.com/DomenicMoran/resilient-ws-client#readme",
+  "bugs": {
+    "url": "https://github.com/DomenicMoran/resilient-ws-client/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
